@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+exported_ratings/
+*.csv
+human_ratings*.json
+.DS_Store
+Thumbs.db
