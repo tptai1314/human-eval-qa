@@ -1,10 +1,10 @@
 """
-Chuyen file CSV tai tu Google Sheets (tab KetQuaDanhGia_80) thanh cac file
-human_ratings.json / human_ratings_<rater_id>.json y chang dinh dang goc cua annotate_80.html.
+Chuyen file CSV tai tu Google Sheets (tab KetQuaDanhGia_120) thanh cac file
+human_ratings.json / human_ratings_<rater_id>.json y chang dinh dang goc cua annotate.html.
 
 Cach dung:
-    python export_from_csv.py KetQuaDanhGia_80.csv
-    python export_from_csv.py KetQuaDanhGia_80.csv --out ./exported_ratings
+    python export_from_csv.py KetQuaDanhGia_120.csv
+    python export_from_csv.py KetQuaDanhGia_120.csv --out ./exported_ratings
 """
 
 import argparse
@@ -14,7 +14,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_ITEM_IDS = [f"HE-{i:03d}" for i in range(1, 81)]
+DEFAULT_ITEM_IDS = [f"HE-{i:03d}" for i in range(1, 121)]
 
 
 def main() -> None:

@@ -14,8 +14,8 @@
  *    human_ratings.json / human_ratings_<rater_id>.json y chang mau ban dau!
  */
 
-const SHEET_NAME = "KetQuaDanhGia_80";
-const TOTAL_ITEMS = 80;
+const SHEET_NAME = "KetQuaDanhGia_120";
+const TOTAL_ITEMS = 120;
 
 function getItemIds_() {
   const ids = [];
@@ -186,8 +186,8 @@ function doPost(e) {
  * {
  *   "rater_id": "...",
  *   "exported_at": "...",
- *   "total_items": 80,
- *   "rated_count": 80,
+ *   "total_items": 120,
+ *   "rated_count": 120,
  *   "ratings": { "HE-001": 5, ... }
  * }
  */
@@ -213,7 +213,7 @@ function getExportRecords_() {
       if (parsed && parsed.exported_at) exportedAt = parsed.exported_at;
     } catch (_) {}
 
-    // Doc truc tiep tu 80 cot diem HE-001..HE-080 (neu ban sua tay tren Sheet cung tu dong cap nhat)
+    // Doc truc tiep tu 120 cot diem HE-001..HE-120 (neu ban sua tay tren Sheet cung tu dong cap nhat)
     const ratings = {};
     for (let i = 0; i < itemIds.length; i++) {
       const v = Number(row[6 + i]);

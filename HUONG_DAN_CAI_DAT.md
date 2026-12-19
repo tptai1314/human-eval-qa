@@ -1,10 +1,10 @@
 # Hướng dẫn đưa trang web đánh giá lên mạng & tự nhận kết quả về Google Sheets
 
 Bộ file đã sẵn sàng gồm:
-- `index.html` — Trang web đánh giá tối ưu cho người không rành IT (Việt hóa, tự lưu nháp, render Markdown đẹp, nộp bài 1 bấm).
+- `index.html` — Trang web đánh giá tối ưu cho người không rành IT (Việt hóa, tự lưu nháp, render Markdown đẹp, nộp bài 1 bấm, tự đọc dữ liệu từ `questions.json`).
+- `questions.json` — File dữ liệu 120 câu hỏi tách riêng để dễ cập nhật.
 - `google-apps-script.gs` — Đoạn mã nhận kết quả tự động vào Google Sheets **và có sẵn nút xuất file `human_ratings*.json` y chang mẫu gốc**.
 - `export_from_csv.py` — Script Python dự phòng để tách file CSV tải từ Google Sheets ra các file `human_ratings*.json` hàng loạt.
-- `annotate_80.html` — File gốc 80 câu ban đầu (được giữ nguyên làm bản dự phòng).
 
 ---
 
@@ -57,9 +57,9 @@ Bộ file đã sẵn sàng gồm:
 ## Bước 4: Kiểm tra thử & Xem kết quả
 
 1. Mở link web bạn vừa triển khai, nhập tên thử (ví dụ `Test 1`), chấm thử 1–2 câu rồi bấm **Nộp kết quả** → **Vẫn nộp...**.
-2. Quay lại Google Sheet của bạn: tab **`KetQuaDanhGia_80`** sẽ tự động được tạo với đầy đủ các cột:
+2. Quay lại Google Sheet của bạn: tab **`KetQuaDanhGia_120`** sẽ tự động được tạo với đầy đủ các cột:
    - `ThoiGianGui (VN)`, `Session ID`, `TenNguoiCham`, `Rater ID`, `SoCauDaCham`, `TongSoCau`
-   - 80 cột điểm từ `HE-001` đến `HE-080` (tiện tính trung bình / kiểm tra độ đồng thuận ngay trên Sheet hoặc tải Excel/CSV).
+   - 120 cột điểm từ `HE-001` đến `HE-120` (tiện tính trung bình / kiểm tra độ đồng thuận ngay trên Sheet hoặc tải Excel/CSV).
    - Cột cuối cùng `Raw JSON`: chứa đúng định dạng JSON gốc (`human_ratings.json`) để đưa thẳng vào script phân tích Python nếu cần.
 3. Sau khi test xong, bạn chỉ cần xóa dòng `Test 1` trong Google Sheet đi là sẵn sàng gửi cho người chấm thật!
 
@@ -75,8 +75,8 @@ Cả **3 nơi xuất** (trên Google Sheets, tải từ web, hoặc chạy scrip
   {
     "rater_id": "rater_1",
     "exported_at": "2026-12-18T16:00:00.000Z",
-    "total_items": 80,
-    "rated_count": 80,
+    "total_items": 120,
+    "rated_count": 120,
     "ratings": {
       "HE-001": 5,
       "HE-002": 2
@@ -93,7 +93,7 @@ Cả **3 nơi xuất** (trên Google Sheets, tải từ web, hoặc chạy scrip
 1. Trong Google Sheets, vào **Tệp (File)** → **Tải xuống (Download)** → **Giá trị được phân tách bằng dấu phẩy (.csv)**.
 2. Chạy lệnh:
    ```bash
-   python export_from_csv.py KetQuaDanhGia_80.csv --out ./exported_ratings
+   python export_from_csv.py KetQuaDanhGia_120.csv --out ./exported_ratings
    ```
    Tất cả file `human_ratings*.json` chuẩn gốc sẽ nằm gọn trong thư mục `exported_ratings/`.
 
