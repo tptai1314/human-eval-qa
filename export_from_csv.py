@@ -1,10 +1,11 @@
 """
-Chuyen file CSV tai tu Google Sheets (tab KetQuaDanhGia_120) thanh cac file
-human_ratings.json / human_ratings_<rater_id>.json y chang dinh dang goc cua annotate.html.
+Chuyen file CSV tai tu Google Sheets (tab KetQuaDanhGia_HE2_101 hoac KetQuaDanhGia_120)
+thanh cac file human_ratings.json / human_ratings_<rater_id>.json y chang dinh dang goc cua annotate.html.
+Ho tro tu dong ca ma HE2-001..HE2-101 va HE-001..HE-120.
 
 Cach dung:
-    python export_from_csv.py KetQuaDanhGia_120.csv
-    python export_from_csv.py KetQuaDanhGia_120.csv --out ./exported_ratings
+    python export_from_csv.py KetQuaDanhGia_HE2_101.csv
+    python export_from_csv.py KetQuaDanhGia_HE2_101.csv --out ./exported_ratings
 """
 
 import argparse
@@ -14,7 +15,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-DEFAULT_ITEM_IDS = [f"HE-{i:03d}" for i in range(1, 121)]
+DEFAULT_ITEM_IDS = [f"HE2-{i:03d}" for i in range(1, 102)]
 
 
 def main() -> None:
@@ -38,7 +39,7 @@ def main() -> None:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames or []
         detected_ids = sorted(
-            [c for c in fieldnames if re.fullmatch(r"HE-\d+", c.strip())],
+            [c.strip() for c in fieldnames if re.fullmatch(r"HE\d*-\d+", c.strip())],
             key=lambda x: int(x.split("-")[1]),
         )
         item_ids = detected_ids or DEFAULT_ITEM_IDS

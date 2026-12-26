@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Khảo sát Đánh giá Chất lượng Câu trả lời AI (120 câu)</title>
+  <title>Khảo sát Đánh giá Chất lượng Câu trả lời AI (101 câu)</title>
   <style>
     :root {
       --bg: #f3f6fb;
@@ -1448,7 +1448,7 @@
     <div class="welcome-card">
       <div class="badge-row">
         <span class="badge">Khảo sát đánh giá AI</span>
-        <span class="badge neutral" id="welcome-count-badge">120 câu hỏi · Anh &amp; Việt</span>
+        <span class="badge neutral" id="welcome-count-badge">101 câu hỏi · Anh &amp; Việt</span>
         <span class="badge neutral">Tự lưu nháp · Có thể nghỉ giữa chừng</span>
       </div>
 
@@ -1498,7 +1498,7 @@
           <div class="step-item">
             <span class="step-num">3</span>
             <strong>Bấm "Nộp kết quả"</strong>
-            <p>Khi hoàn thành <span id="welcome-step3-count">120/120</span> câu, bấm Nộp kết quả để gửi tự động về cho người nghiên cứu.</p>
+            <p>Khi hoàn thành <span id="welcome-step3-count">101/101</span> câu, bấm Nộp kết quả để gửi tự động về cho người nghiên cứu.</p>
           </div>
         </div>
 
@@ -1506,7 +1506,7 @@
           <strong>Lưu ý nhỏ về nội dung câu hỏi để khỏi bỡ ngỡ:</strong>
           <ul>
             <li><strong>Hội thoại nhiều lượt:</strong> Một số câu hỏi được trích từ <strong>hội thoại nhiều lượt</strong> (gắn nhãn <code>Lượt 2</code> đến <code>Lượt 10</code>), nên câu trả lời AI có thể nhắc tới thông tin đã trao đổi ở lượt trước — đây là bình thường, không phải lỗi ghép nhầm.</li>
-            <li><strong>Đầu ra thực của AI:</strong> Nếu thấy ký hiệu che như <code>[AGE]</code> hoặc đoạn suy luận <code>&lt;thinking&gt;...</code>, đó là đầu ra thực của mô hình AI (không phải lỗi trang web) — bạn cứ chấm theo độ hữu ích thực tế của câu trả lời.</li>
+            <li><strong>Đầu ra thực của các hệ thống AI:</strong> Một số câu hỏi có thể lặp lại với các câu trả lời AI khác nhau (vì hệ thống đang so sánh nhiều mô hình ẩn danh). Bạn cứ chấm độc lập từng câu theo độ hữu ích thực tế so với bản chuẩn.</li>
           </ul>
         </div>
 
@@ -1659,7 +1659,7 @@
         </div>
         <div class="progress-wrap">
           <div class="progress-outer"><div class="progress-inner" id="progress-bar"></div></div>
-          <span class="progress-text" id="progress-label">0 / 120 câu</span>
+          <span class="progress-text" id="progress-label">0 / 101 câu</span>
         </div>
       </div>
       <div class="topbar-right">
@@ -1688,8 +1688,8 @@
     <section class="card question-card">
       <div class="card-meta">
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-          <span class="badge" id="meta-index">Câu 1 / 120</span>
-          <span class="badge neutral" id="meta-id">HE-001</span>
+          <span class="badge" id="meta-index">Câu 1 / 101</span>
+          <span class="badge neutral" id="meta-id">HE2-001</span>
           <span class="badge neutral" id="meta-lang">Tiếng Anh</span>
           <span class="badge turn-hint hidden" id="meta-turn-note" title="Câu hỏi này thuộc lượt sau trong hội thoại nhiều lượt nên AI có thể nhắc lại thông tin ở lượt trước.">Hội thoại nhiều lượt · có thể nhắc tới lượt trước</span>
         </div>
@@ -1825,7 +1825,7 @@
       </div>
 
       <div class="info-note" style="margin-bottom:0;">
-        <strong>Lưu ý:</strong> Một số câu trích từ <strong>hội thoại nhiều lượt</strong> (<code>Lượt 2–10</code>) nên AI có thể nhắc tới lượt trước; ký hiệu <code>[AGE]</code> hay thẻ <code>&lt;thinking&gt;</code> là đầu ra thực của AI (không phải lỗi web).
+        <strong>Lưu ý:</strong> Một số câu trích từ <strong>hội thoại nhiều lượt</strong> (<code>Lượt 2–10</code>) nên AI có thể nhắc tới lượt trước; cùng 1 câu hỏi có thể xuất hiện vài lần với câu trả lời của các mô hình khác nhau — hãy chấm độc lập từng câu.
       </div>
 
       <div class="modal-actions">
@@ -1875,7 +1875,7 @@
       let items = [];
 
       const LAST_USER_KEY = "splitsecret_eval_last_user_v2";
-      const STORAGE_PREFIX = "splitsecret_eval_120_v1_";
+      const STORAGE_PREFIX = "splitsecret_eval_he2_101_v1_";
 
       let currentName = "";
       let currentRaterId = "";

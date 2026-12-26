@@ -14,13 +14,14 @@
  *    human_ratings.json / human_ratings_<rater_id>.json y chang mau ban dau!
  */
 
-const SHEET_NAME = "KetQuaDanhGia_120";
-const TOTAL_ITEMS = 120;
+const SHEET_NAME = "KetQuaDanhGia_HE2_101";
+const ITEM_PREFIX = "HE2-";
+const TOTAL_ITEMS = 101;
 
 function getItemIds_() {
   const ids = [];
   for (let i = 1; i <= TOTAL_ITEMS; i++) {
-    ids.push("HE-" + String(i).padStart(3, "0"));
+    ids.push(ITEM_PREFIX + String(i).padStart(3, "0"));
   }
   return ids;
 }
@@ -76,7 +77,9 @@ function doGet() {
   return jsonResponse_({
     ok: true,
     service: "SplitSecret Human Evaluation Receiver",
-    sheet: SHEET_NAME
+    sheet: SHEET_NAME,
+    item_prefix: ITEM_PREFIX,
+    total_items: TOTAL_ITEMS
   });
 }
 
@@ -186,9 +189,9 @@ function doPost(e) {
  * {
  *   "rater_id": "...",
  *   "exported_at": "...",
- *   "total_items": 120,
- *   "rated_count": 120,
- *   "ratings": { "HE-001": 5, ... }
+ *   "total_items": 101,
+ *   "rated_count": 101,
+ *   "ratings": { "HE2-001": 5, ... }
  * }
  */
 function getExportRecords_() {
@@ -213,7 +216,7 @@ function getExportRecords_() {
       if (parsed && parsed.exported_at) exportedAt = parsed.exported_at;
     } catch (_) {}
 
-    // Doc truc tiep tu 120 cot diem HE-001..HE-120 (neu ban sua tay tren Sheet cung tu dong cap nhat)
+    // Doc truc tiep tu cac cot diem HE2-001..HE2-101 (neu ban sua tay tren Sheet cung tu dong cap nhat)
     const ratings = {};
     for (let i = 0; i < itemIds.length; i++) {
       const v = Number(row[6 + i]);
