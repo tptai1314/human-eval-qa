@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Khảo sát Đánh giá Chất lượng Câu trả lời AI (101 câu)</title>
+  <title>Khảo sát đã hoàn tất — Cảm ơn bạn đã tham gia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f3f6fb;
@@ -1392,9 +1395,241 @@
       .nav-group { width: 100%; justify-content: space-between; }
       .progress-outer { width: 110px; }
     }
+
+    /* ================= SURVEY CLOSED THANK-YOU PAGE ================= */
+    .closed-page {
+      --closed-bg: #e7eeea;
+      --closed-sheet: #fafcfb;
+      --closed-ink: #162b24;
+      --closed-body: #364e46;
+      --closed-muted: #5c746b;
+      --closed-accent: #1b6a50;
+      --closed-rule: #d5e0db;
+
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(24px, 5vw, 64px) 18px;
+      background-color: var(--closed-bg);
+      color: var(--closed-ink);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .closed-sheet {
+      width: 100%;
+      max-width: 680px;
+      background: var(--closed-sheet);
+      border: 1px solid var(--closed-rule);
+      border-top: 3px solid var(--closed-accent);
+      border-radius: 4px;
+      padding: clamp(32px, 5.5vw, 56px) clamp(24px, 5.5vw, 56px);
+    }
+
+    .closed-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .closed-heading {
+      margin: 0;
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 4.2vw, 37px);
+      font-weight: 500;
+      line-height: 1.26;
+      letter-spacing: -0.015em;
+      color: var(--closed-ink);
+      max-width: 18ch;
+    }
+
+    .closed-seal {
+      flex: 0 0 auto;
+      width: 72px;
+      height: 72px;
+      color: var(--closed-accent);
+      margin-top: 4px;
+    }
+
+    .closed-seal-ring {
+      stroke-dasharray: 202;
+      stroke-dashoffset: 0;
+      animation: closedDrawRing 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .closed-seal-check {
+      stroke-dasharray: 44;
+      stroke-dashoffset: 0;
+      animation: closedDrawCheck 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+    }
+
+    @keyframes closedDrawRing {
+      from { stroke-dashoffset: 202; opacity: 0.25; }
+      to { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    @keyframes closedDrawCheck {
+      from { stroke-dashoffset: 44; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .closed-seal-ring,
+      .closed-seal-check {
+        animation: none;
+      }
+    }
+
+    .closed-prose {
+      max-width: 56ch;
+    }
+
+    .closed-prose p {
+      margin: 0 0 18px 0;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--closed-body);
+    }
+
+    .closed-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .closed-personal {
+      padding-left: 14px;
+      border-left: 2px solid var(--closed-accent);
+      color: var(--closed-ink);
+      font-weight: 400;
+    }
+
+    .closed-personal strong {
+      font-weight: 600;
+      color: var(--closed-ink);
+    }
+
+    .closed-foot {
+      margin-top: 34px;
+      padding-top: 22px;
+      border-top: 1px solid var(--closed-rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .closed-sign {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .closed-sign-salute {
+      font-family: "Lora", Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--closed-muted);
+    }
+
+    .closed-sign-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--closed-ink);
+    }
+
+    .closed-foot-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .closed-state {
+      font-size: 13.5px;
+      color: var(--closed-muted);
+    }
+
+    .closed-backup-link {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--closed-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .closed-backup-link:hover {
+      background: none;
+      border: none;
+      color: var(--closed-ink);
+    }
+
+    .closed-backup-link:focus-visible {
+      outline: 2px solid var(--closed-accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 560px) {
+      .closed-top {
+        flex-direction: column-reverse;
+        gap: 18px;
+      }
+      .closed-seal {
+        width: 58px;
+        height: 58px;
+        margin-top: 0;
+      }
+      .closed-foot {
+        align-items: flex-start;
+      }
+      .closed-foot-right {
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- ================= VIEW -1: SURVEY CLOSED THANK YOU ================= -->
+  <div id="view-closed" class="closed-page hidden">
+    <main class="closed-sheet" aria-labelledby="closed-heading">
+      <div class="closed-top">
+        <h1 class="closed-heading" id="closed-heading">Cảm ơn bạn đã dành thời gian hoàn thành khảo sát</h1>
+        <svg class="closed-seal" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <circle class="closed-seal-ring" cx="36" cy="36" r="32" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="36" cy="36" r="25.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.55" />
+          <path class="closed-seal-check" d="M24.5 36.8L32.2 44.5L48 28.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="closed-prose">
+        <p>
+          Đợt khảo sát đánh giá chất lượng câu trả lời AI đã nhận đủ số lượng bài chấm cần thiết và chính thức khép lại. Sự tập trung và thời gian bạn dành ra cho từng câu hỏi giúp nghiên cứu có thêm góc nhìn thực tế, khách quan và đáng tin cậy hơn rất nhiều.
+        </p>
+        <p id="closed-reassurance">
+          Toàn bộ bài đánh giá đã gửi trước khi đóng đơn đều đã được hệ thống lưu giữ đầy đủ. Bạn có thể đóng trang này lại ngay bây giờ.
+        </p>
+      </div>
+
+      <footer class="closed-foot">
+        <div class="closed-sign">
+          <span class="closed-sign-salute">Trân trọng cảm ơn,</span>
+          <span class="closed-sign-name">Nhóm thực hiện nghiên cứu</span>
+        </div>
+        <div class="closed-foot-right">
+          <span class="closed-state">Khảo sát đã đóng nhận bài</span>
+          <button type="button" class="closed-backup-link hidden" id="btn-closed-backup">Tải bản sao bài đã chấm</button>
+        </div>
+      </footer>
+    </main>
+  </div>
 
   <!-- ================= VIEW 0: MAINTENANCE ================= -->
   <div id="view-maintenance" class="maint-page hidden">
@@ -1849,6 +2084,14 @@
   <script>
     (function () {
       // =====================================================================
+      // TRANG THAI KHAO SAT DA HOAN TAT:
+      // - true  : Hien trang cam on "Khao sat da hoan tat" cho moi nguoi.
+      // - false : Mo lai trang khao sat binh thuong.
+      // Meo: Khi dang bat true, ban van xem thu form that bang ?preview=1
+      // =====================================================================
+      const SURVEY_CLOSED = true;
+
+      // =====================================================================
       // CHE DO BAO TRI:
       // - true  : Hien trang "Trang web hien dang bao tri" cho nguoi truy cap.
       // - false : Mo trang danh gia hoat dong binh thuong.
@@ -1885,6 +2128,7 @@
       let isSubmitting = false;
 
       // DOM refs
+      const viewClosed = document.getElementById("view-closed");
       const viewMaintenance = document.getElementById("view-maintenance");
       const viewLoading = document.getElementById("view-loading");
       const viewWelcome = document.getElementById("view-welcome");
@@ -2130,6 +2374,7 @@
 
       // ================= VIEWS =================
       function showView(name) {
+        viewClosed.classList.toggle("hidden", name !== "closed");
         viewMaintenance.classList.toggle("hidden", name !== "maintenance");
         viewLoading.classList.toggle("hidden", name !== "loading");
         viewWelcome.classList.toggle("hidden", name !== "welcome");
@@ -2726,6 +2971,55 @@
       }
 
       const isPreview = new URLSearchParams(window.location.search).get("preview") === "1";
+
+      if (SURVEY_CLOSED && !isPreview) {
+        document.title = "Khảo sát đã hoàn tất — Cảm ơn bạn đã tham gia";
+        try {
+          const lastUser = localStorage.getItem(LAST_USER_KEY);
+          if (lastUser) {
+            const slug = slugifyRaterId(lastUser);
+            const saved = loadState(slug);
+            if (saved && saved.ratings && Object.keys(saved.ratings).length > 0) {
+              const reassuranceEl = document.getElementById("closed-reassurance");
+              if (reassuranceEl) {
+                reassuranceEl.className = "closed-personal";
+                reassuranceEl.innerHTML =
+                  "Ghi nhận từ trình duyệt này: bài đánh giá của <strong>" +
+                  escapeHtml(saved.rater_name || lastUser) +
+                  "</strong> đã được lưu giữ. Cảm ơn bạn một lần nữa vì đã hỗ trợ tận tình.";
+              }
+              const backupBtn = document.getElementById("btn-closed-backup");
+              if (backupBtn) {
+                backupBtn.classList.remove("hidden");
+                backupBtn.addEventListener("click", () => {
+                  const cleanRatings = {};
+                  Object.keys(saved.ratings).sort().forEach(k => {
+                    const v = Number(saved.ratings[k]);
+                    if (v >= 1 && v <= 5) cleanRatings[k] = v;
+                  });
+                  const out = {
+                    rater_id: saved.rater_id || slug,
+                    exported_at: saved.submitted_at || new Date().toISOString(),
+                    total_items: Math.max(101, Object.keys(cleanRatings).length),
+                    rated_count: Object.keys(cleanRatings).length,
+                    ratings: cleanRatings
+                  };
+                  const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json;charset=utf-8" });
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement("a");
+                  a.href = url;
+                  a.download = out.rater_id === "rater_1" ? "human_ratings.json" : ("human_ratings_" + out.rater_id + ".json");
+                  a.click();
+                  URL.revokeObjectURL(url);
+                });
+              }
+            }
+          }
+        } catch (_) {}
+        showView("closed");
+        return;
+      }
+
       if (MAINTENANCE_MODE && !isPreview) {
         const now = new Date();
         const dateEl = document.getElementById("maint-date");
